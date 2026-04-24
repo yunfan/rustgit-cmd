@@ -17,7 +17,7 @@ pub enum Commands {
         path: String,
         
         /// Storage backend to use (memory, disk, kv)
-        #[arg(long, default_value = "disk")]
+        #[arg(long, env = "RGIT_STORAGE", default_value = "disk")]
         storage: String,
     },
     /// Clone a repository into a new directory
