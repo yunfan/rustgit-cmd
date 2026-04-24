@@ -1,42 +1,27 @@
 use crate::cli::StorageType;
-use rustgit::internals::{ObjectType, CommitField, get_commit_field, StorageBackend};
+use rustgit::internals::{ObjectType, CommitField, get_commit_field};
 use rustgit::Hash;
-use rustgit::storage::git_disk::GitDiskStorage;
 
 pub fn execute(storage: &StorageType) {
-    match storage {
-        StorageType::Memory | StorageType::Kv => {
-            eprintln!("Log only supported on disk backend currently.");
+    let repo = match storage {
+        StorageType::Memory => rustgit::Repository::new(),
+        StorageType::Disk => rustgit::Repository::open_disk(".").unwrap_or_else(|_| {
+            eprintln!("Failed to open disk repository. Did you run `rgit init`?");
             std::process::exit(1);
-        }
-        StorageType::Disk => {}
-    }
+        }),
+        StorageType::Kv => rustgit::Repository::init_kv(),
+    };
 
-    let refs_path = std::path::Path::new(".git/refs/heads/master");
-    if !refs_path.exists() {
+    let head_hash = repo.read_ref("refs/heads/master");
+    if head_hash.is_none() {
         eprintln!("致命错误：您的当前分支 'master' 尚无任何提交");
         return;
     }
 
-    let head_hash_str = std::fs::read_to_string(refs_path).unwrap_or_default();
-    let head_hash_str = head_hash_str.trim();
-    if head_hash_str.is_empty() {
-        eprintln!("致命错误：您的当前分支 'master' 尚无任何提交");
-        return;
-    }
-
-    let mut current_hash = Hash::from_hex(head_hash_str).unwrap_or_else(|| {
-        eprintln!("Invalid hash in HEAD");
-        std::process::exit(1);
-    });
-
-    let storage_backend = GitDiskStorage::new(".").unwrap_or_else(|_| {
-        eprintln!("Failed to open disk repository. Did you run `rgit init`?");
-        std::process::exit(1);
-    });
+    let mut current_hash = head_hash.unwrap();
 
     loop {
-        if let Some(commit_data) = storage_backend.get_as(current_hash, ObjectType::Commit) {
+        if let Some(commit_data) = repo.get_object(current_hash, ObjectType::Commit) {
             let author = get_commit_field(&commit_data, CommitField::Author).unwrap().unwrap_or("Unknown");
             let email = get_commit_field(&commit_data, CommitField::AuthorEmail).unwrap().unwrap_or("Unknown");
             let timestamp_str = get_commit_field(&commit_data, CommitField::AuthorTimestamp).unwrap().unwrap_or("0");

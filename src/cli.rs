@@ -43,6 +43,36 @@ pub enum Commands {
         /// The directory to clone into
         path: Option<String>,
     },
+    /// List, create, or delete branches
+    Branch {
+        /// Name of the branch
+        name: Option<String>,
+        /// Delete the branch
+        #[arg(short = 'd', short_alias = 'D', long)]
+        delete: bool,
+    },
+    /// Create, list, delete a tag object
+    Tag {
+        /// Name of the tag
+        name: Option<String>,
+        /// Delete the tag
+        #[arg(short = 'd', short_alias = 'D', long)]
+        delete: bool,
+        /// Create an annotated tag
+        #[arg(short = 'a', long)]
+        annotate: bool,
+        /// Tag message
+        #[arg(short = 'm', long)]
+        message: Option<String>,
+    },
+    /// Switch branches or restore working tree files
+    Checkout {
+        /// Branch to checkout
+        target: String,
+        /// Create a new branch
+        #[arg(short = 'b')]
+        create: bool,
+    },
 }
 
 #[derive(Clone, Debug, ValueEnum)]

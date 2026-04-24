@@ -1,3 +1,4 @@
+#![deny(unused_imports)]
 mod cli;
 mod commands;
 
@@ -24,6 +25,15 @@ fn main() {
         }
         Commands::Status => {
             commands::status::execute(&cli.storage);
+        }
+        Commands::Branch { name, delete } => {
+            commands::branch::execute(name, *delete, &cli.storage);
+        }
+        Commands::Tag { name, delete, annotate, message } => {
+            commands::tag::execute(name, *delete, *annotate, message, &cli.storage);
+        }
+        Commands::Checkout { target, create } => {
+            commands::checkout::execute(target, *create, &cli.storage);
         }
     }
 }

@@ -4,3 +4,6 @@ pub mod commit;
 pub mod clone;
 pub mod log;
 pub mod status;
+pub mod branch;
+pub mod tag;
+pub mod checkout;
