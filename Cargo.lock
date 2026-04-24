@@ -496,7 +496,6 @@ dependencies = [
 [[package]]
 name = "rustgit"
 version = "1.1.1"
-source = "git+file:///home/jyf/work/codetool/repo/rustgit?branch=feat%2Fdisk-operations#f2b08f8d89c83860706db069cb035d6f4cb97cee"
 dependencies = [
  "coolssh",
  "lmfu",

@@ -5,4 +5,17 @@ edition = "2024"
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
-rustgit = { git = "file:///home/jyf/work/codetool/repo/rustgit", branch = "feat/disk-operations" }
+rustgit = { git = "https://github.com/yunfan/rustgit", branch = "main" }
+
+# ==========================================
+# 方案：Cargo 原生的 [patch] 本地覆盖机制
+# 
+# 如果你需要本地联调，请取消注释以下两行代码。
+# Cargo 会自动拦截上面官方 GitHub 仓库的拉取请求，
+# 强制从本地的 "../rustgit" 目录读取实时代码。
+#
+# 发布时，只需把这两行重新注释掉即可无缝切换回正式版。
+# ==========================================
+[patch."https://github.com/yunfan/rustgit"]
+rustgit = { path = "../rustgit" }
+
