@@ -4,6 +4,10 @@ use clap::{Parser, Subcommand, ValueEnum};
 #[command(name = "rustgit-cmd")]
 #[command(about = "A basic Git client built on rustgit", long_about = None)]
 pub struct Cli {
+    /// Storage backend to use
+    #[arg(long, env = "RGIT_STORAGE", default_value = "disk", global = true)]
+    pub storage: StorageType,
+
     #[command(subcommand)]
     pub command: Commands,
 }
@@ -15,10 +19,18 @@ pub enum Commands {
         /// The directory to initialize
         #[arg(default_value = ".")]
         path: String,
-        
-        /// Storage backend to use
-        #[arg(long, env = "RGIT_STORAGE", default_value = "disk")]
-        storage: StorageType,
+    },
+    /// Add file contents to the index
+    Add {
+        /// Files to add
+        #[arg(required = true)]
+        files: Vec<String>,
+    },
+    /// Record changes to the repository
+    Commit {
+        /// Commit message
+        #[arg(short, long)]
+        message: String,
     },
     /// Clone a repository into a new directory
     Clone {
