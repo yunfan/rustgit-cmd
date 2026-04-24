@@ -134,6 +134,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "cityhasher"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ceab37c9e94f42414cccae77e930232c517f1bb190947018cffb0ab41fc40992"
+
+[[package]]
 name = "clap"
 version = "4.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -490,6 +496,7 @@ dependencies = [
 [[package]]
 name = "rustgit"
 version = "1.1.1"
+source = "git+file:///home/jyf/work/codetool/repo/rustgit?branch=feat%2Fdisk-operations#f2b08f8d89c83860706db069cb035d6f4cb97cee"
 dependencies = [
  "coolssh",
  "lmfu",
@@ -578,11 +585,11 @@ checksum = "74233d3b3b2f6d4b006dc19dee745e73e2a6bfb6f93607cd3b02bd5b00797d7c"
 
 [[package]]
 name = "strpool"
-version = "1.0.2"
+version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de0d91f45f3b32fa90ee36ee2b471bf11f9182dd359d5380c5eb95dc3dbaa5fc"
+checksum = "7838bacc2aa962d071cd8375acdf676f3431fdc3a883f1eb6c6dc7d812c640c2"
 dependencies = [
- "ahash",
+ "cityhasher",
  "rand 0.8.6",
 ]
 
