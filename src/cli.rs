@@ -1,4 +1,4 @@
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Parser)]
 #[command(name = "rustgit-cmd")]
@@ -16,9 +16,9 @@ pub enum Commands {
         #[arg(default_value = ".")]
         path: String,
         
-        /// Storage backend to use (memory, disk, kv)
+        /// Storage backend to use
         #[arg(long, env = "RGIT_STORAGE", default_value = "disk")]
-        storage: String,
+        storage: StorageType,
     },
     /// Clone a repository into a new directory
     Clone {
@@ -27,4 +27,14 @@ pub enum Commands {
         /// The directory to clone into
         path: Option<String>,
     },
+}
+
+#[derive(Clone, Debug, ValueEnum)]
+pub enum StorageType {
+    /// 纯内存存储，数据仅存在于进程中，关闭即销毁 (默认供测试使用)
+    Memory,
+    /// 兼容原生 Git 的物理磁盘存储，会在当前目录生成完整的 .git 结构
+    Disk,
+    /// (实验性) 基于 KV 数据库优化的存储架构，为极速索引准备
+    Kv,
 }

@@ -5,19 +5,14 @@ use cli::{Cli, Commands};
 
 fn main() {
     let cli = Cli::parse();
-
     match &cli.command {
         Commands::Init { path, storage } => {
-            println!("Initializing git repository at {} with {} storage", path, storage);
+            println!("Initializing git repository at {} with {:?} storage", path, storage);
             
-            let repo_result = match storage.as_str() {
-                "memory" => Ok(rustgit::Repository::new()),
-                "disk" => rustgit::Repository::init_disk(path),
-                "kv" => Ok(rustgit::Repository::init_kv()),
-                _ => {
-                    eprintln!("Unknown storage type: {}", storage);
-                    std::process::exit(1);
-                }
+            let repo_result = match storage {
+                cli::StorageType::Memory => Ok(rustgit::Repository::new()),
+                cli::StorageType::Disk => rustgit::Repository::init_disk(path),
+                cli::StorageType::Kv => Ok(rustgit::Repository::init_kv()),
             };
             
             match repo_result {
