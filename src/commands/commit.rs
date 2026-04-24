@@ -30,6 +30,16 @@ pub fn execute(message: &String, storage: &StorageType) {
         let _ = fs::remove_file(index_path);
     }
 
+    // Set the HEAD correctly so the commit graph is linked
+    let refs_path = std::path::Path::new(".git/refs/heads/master");
+    if refs_path.exists() {
+        if let Ok(head_hash_str) = fs::read_to_string(refs_path) {
+            if let Some(hash) = rustgit::Hash::from_hex(head_hash_str.trim()) {
+                repo.set_head(hash);
+            }
+        }
+    }
+
     // Using placeholder author and committer
     let author = ("rgit_user", "rgit@localhost");
     let committer = ("rgit_user", "rgit@localhost");

@@ -26,6 +26,10 @@ pub enum Commands {
         #[arg(required = true)]
         files: Vec<String>,
     },
+    /// Show commit logs
+    Log,
+    /// Show the working tree status
+    Status,
     /// Record changes to the repository
     Commit {
         /// Commit message

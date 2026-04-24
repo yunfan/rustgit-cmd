@@ -19,5 +19,11 @@ fn main() {
         Commands::Clone { url, path } => {
             commands::clone::execute(url, path);
         }
+        Commands::Log => {
+            commands::log::execute(&cli.storage);
+        }
+        Commands::Status => {
+            commands::status::execute(&cli.storage);
+        }
     }
 }
