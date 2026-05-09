@@ -79,7 +79,7 @@ pub fn execute(target: &String, create: bool, storage: &StorageType) {
             eprintln!("Warning: Some files might not have been fully restored: {:?}", e);
         } else {
             if matches!(storage, StorageType::Disk) {
-                let _ = repo.write_index(&checked_out_files.join("\n"));
+                let _ = repo.sync_index();
             }
             if !create {
                 println!("Switched to branch '{}'", target);

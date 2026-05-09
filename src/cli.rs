@@ -26,10 +26,24 @@ pub enum Commands {
         #[arg(required = true)]
         files: Vec<String>,
     },
-    /// Show commit logs
-    Log,
     /// Show the working tree status
-    Status,
+    Status {
+        /// Show short, machine‑readable output
+        #[arg(long)]
+        short: bool,
+    },
+    /// Show commit logs
+    Log {
+        /// Show each commit on one line (hash + subject)
+        #[arg(long)]
+        oneline: bool,
+        /// Print a simple graph (asterisk per commit)
+        #[arg(long)]
+        graph: bool,
+        /// Limit number of commits displayed
+        #[arg(short = 'n', long = "max", default_value = "0")]
+        max: usize,
+    },
     /// Record changes to the repository
     Commit {
         /// Commit message
@@ -72,6 +86,37 @@ pub enum Commands {
         /// Create a new branch
         #[arg(short = 'b')]
         create: bool,
+    },
+    /// Reset current HEAD to the specified state
+    Reset {
+        /// The commit to reset to
+        target: Option<String>,
+        /// Soft reset: do not touch index or working tree
+        #[arg(long)]
+        soft: bool,
+        /// Hard reset: reset index and working tree
+        #[arg(long)]
+        hard: bool,
+    },
+    /// Join two or more development histories together
+    Merge {
+        /// Commits to merge into our branch
+        target: String,
+    },
+    /// Remove files from the working tree and from the index
+    Rm {
+        /// Files to remove
+        files: Vec<String>,
+    },
+    /// Show changes between commits, commit and working tree, etc
+    Diff,
+    /// Stash the changes in a dirty working directory away
+    Stash {
+        #[arg(default_value = "save")]
+        action: String,
+        /// Message for the stash
+        #[arg(short, long)]
+        message: Option<String>,
     },
 }
 

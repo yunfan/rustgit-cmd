@@ -7,3 +7,8 @@ pub mod status;
 pub mod branch;
 pub mod tag;
 pub mod checkout;
+pub mod reset;
+pub mod merge;
+pub mod rm;
+pub mod diff;
+pub mod stash;

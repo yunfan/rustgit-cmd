@@ -1,4 +1,4 @@
-use std::fs;
+
 use crate::cli::StorageType;
 
 pub fn execute(message: &String, storage: &StorageType) {
@@ -11,19 +11,14 @@ pub fn execute(message: &String, storage: &StorageType) {
         StorageType::Kv => rustgit::Repository::init_kv(),
     };
 
-    if let Some(content) = repo.read_index() {
-        for file in content.lines() {
-            let file = file.trim();
-            if file.is_empty() { continue; }
-            if let Ok(data) = fs::read(file) {
-                let _ = repo.stage(file, Some((data, rustgit::FileType::RegularFile)));
-            }
-        }
-        // In native git, we DO NOT clear the index after commit.
-        // For Disk storage, clearing .git/index would make git think all files are deleted.
-        if matches!(storage, StorageType::Memory | StorageType::Kv) {
-            let _ = repo.clear_index();
-        }
+    if let Err(e) = repo.load_index() {
+        eprintln!("Failed to load index: {:?}", e);
+        std::process::exit(1);
+    }
+    // In native git, we DO NOT clear the index after commit.
+    // For Disk storage, clearing .git/index would make git think all files are deleted.
+    if matches!(storage, StorageType::Memory | StorageType::Kv) {
+        let _ = repo.clear_index();
     }
 
     // Determine current branch

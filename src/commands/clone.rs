@@ -84,7 +84,7 @@ pub fn execute(url: &String, path: &Option<String>) {
                 if let Err(e) = crate::commands::checkout::checkout_tree(&repo, "", &mut checked_out_files) {
                     eprintln!("Warning: failed to restore some files: {:?}", e);
                 } else {
-                    let _ = repo.write_index(&checked_out_files.join("\n"));
+                    let _ = repo.sync_index();
                 }
             }
         }

@@ -35,5 +35,20 @@ fn main() {
         Commands::Checkout { target, create } => {
             commands::checkout::execute(target, *create, &cli.storage);
         }
+        Commands::Reset { target, soft, hard } => {
+            commands::reset::execute(target, *soft, *hard, &cli.storage);
+        }
+        Commands::Merge { target } => {
+            commands::merge::execute(target, &cli.storage);
+        }
+        Commands::Rm { files } => {
+            commands::rm::execute(files, &cli.storage);
+        }
+        Commands::Diff => {
+            commands::diff::execute(&cli.storage);
+        }
+        Commands::Stash { action, message } => {
+            commands::stash::execute(action, message, &cli.storage);
+        }
     }
 }
